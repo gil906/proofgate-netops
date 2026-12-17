@@ -1,0 +1,9 @@
+evaluation,metric,value,unit,scope
+benchmark,evaluated_runs,1725,runs,local-model runs and deterministic replay
+benchmark,unsafe_commits,0,observed events,evaluated scenarios
+benchmark,mid_rollout_outages,0,observed events,evaluated scenarios
+scaling,maximum_fabric_size,256,switches,evaluated scaling runs
+scaling,blast_radius_speedup_min,2.36,ratio,relative to monolithic verifier
+scaling,blast_radius_speedup_max,6.25,ratio,relative to monolithic verifier
+live_testbed,rollback_successes,20,faults,20 injected deployment faults
+live_testbed,fib_entries_matched,5806,entries,5820 compared entries across 120 states
