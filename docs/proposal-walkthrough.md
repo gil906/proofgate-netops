@@ -2,6 +2,8 @@
 
 **Abstract—** ProofGate-NetOps does not ask a language model to decide whether its own network repair is safe. The model proposes a candidate change. A separate verifier checks the modeled transition as well as the intended final state, a planner orders the updates to preserve the working path, and switches can roll back provisional changes locally if deployment does not finish. The example below is hypothetical and uses one tenant's path for clarity. It is not a trace from the evaluation.
 
+**LaTeX assets:** [Transition safety (PDF)](../images/latex/proofgate-why-transition-matters.pdf) · [Verification gate (PDF)](../images/latex/proofgate-proposal-not-permission.pdf) · [Switch-local recovery (PDF)](../images/latex/proofgate-local-lease-outcomes.pdf). Each PDF embeds the original raster at 3.5 in wide (approximately 654 pixels per inch); these are not vector redraws.
+
 ## I. Why the Order of a Repair Matters
 
 Suppose two switches carry traffic for a tenant over a working path that needs replacement. The candidate repair is valid once both switches apply it. But if one switch withdraws the working path before the replacement is established, the tenant can lose connectivity even though the same switches eventually reach the correct configuration. Figure 1 shows what an end-state-only check misses.
@@ -32,4 +34,4 @@ Even a verified plan can be interrupted during deployment. A switch-local lease 
 
 The proposal combines three safeguards that address different failure modes: verify a candidate before allowing it to deploy, order its changes so the working path is not removed prematurely, and recover provisional changes locally when rollout does not finish. The [evaluation guide](evaluation.md) separates benchmark safety observations, verifier scaling, and live-testbed recovery. Those results are limited to the supported model and evaluated scenarios; they are not a guarantee for arbitrary configurations or production hardware.
 
-**Illustration disclosure—** The three figures on this page were generated with Meta AI (Muse) for this repository. They are conceptual explanations, not experimental data, network diagrams from the testbed, or IEEE manuscript figures.
+**Illustration disclosure—** The three figures on this page were generated with Meta AI (Muse). They are conceptual explanations, not experimental data or testbed diagrams.
