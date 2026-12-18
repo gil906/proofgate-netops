@@ -4,7 +4,7 @@ ProofGate-NetOps is a research prototype for verifying and staging proposed conf
 
 **Research authors, in manuscript order:** Laura Nieto, Gilbert De Leon, and Jagan Mohan Reddy Peddabavi.
 
-![Concept illustration of a staged rollout and verification checkpoint](images/verification.svg)
+![Concept illustration of a staged rollout and verification checkpoint](images/proofgate-concept.jpg)
 
 ## How it works
 
@@ -14,7 +14,7 @@ ProofGate-NetOps is a research prototype for verifying and staging proposed conf
 | Stage | Plan make-before-break changes so the replacement is established before the existing path is withdrawn. |
 | Recover | Use a switch-local expiry lease to revert a change if the rollout cannot safely complete. |
 
-![Concept illustration of recovering to a stable state](images/recovery.svg)
+![Concept illustration of recovering to a stable state](images/proofgate-recovery.jpg)
 
 ## Results and limitations
 
