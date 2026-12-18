@@ -6,6 +6,8 @@
 
 **Index Terms—** Configuration verification, EVPN, network operations, rollback, staged rollout, VXLAN.
 
+**What this work proposes:** Let an LLM suggest the repair, but not authorize it. A separate verifier checks the destination and the path to get there; the rollout establishes replacement paths before removing working ones, and switches retain a local rollback mechanism if the change is not finalized. The [illustrated walkthrough](docs/proposal-walkthrough.md) follows one example from proposal to commit or recovery.
+
 ## I. Problem and Scope
 
 EVPN distributes reachability information across a fabric; VXLAN can carry tenant traffic over the IP underlay [1], [2]. During a repair, different switches can temporarily hold different configurations. Checking only the converged final state misses the possibility that an intermediate state withdraws a working path before its replacement becomes available.
